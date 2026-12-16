@@ -11,12 +11,12 @@ const TypeWriter = ({ text }) => {
       if (index > text.length) {
         clearInterval(interval);
       }
-    }, 45);
+    }, 30);
     return () => clearInterval(interval);
   }, [text]);
 
   return (
-    <p className="text-center sm:text-lg text-xl mt-2 w-[385px] sm:w-[355px] xs:w-[340px] xxs:w-[300px] h-[120px]">
+    <p className="text-center sm:text-base text-lg mt-2 max-w-[640px] w-full px-4 min-h-[76px] sm:min-h-[96px] leading-relaxed mx-auto text-gray-200">
       {currentText}
     </p>
   );

@@ -1,27 +1,19 @@
 import React from "react";
 
-const SkillContainer = ({ skill, logo, exp }) => {
+const SkillContainer = ({ title, badge, stack, summary }) => {
   return (
-    // <div className="flex flex-wrap items-center justify-center w-full space-x-3">
-    <>
-      <div
-        key={skill}
-        data-aos="fade-up"
-        data-aos-duration="500"
-        data-aos-offset="100"
-        className={`w-11/12 p-4 text-center justify-center mx-auto border-2 border-gray-800 bg-dark-200 rounded-md flex flex-col h-48 z-10`}
-      >
-        <img
-          src={logo}
-          className="w-[60px] max-h-20 mx-auto"
-          alt={`${skill}logo`}
-        ></img>
-        <div className="mt-2">
-          <h1 className="font-bold md:text-xl">{skill}</h1>
-          <p className="font-light md:text-lg opacity-80">{exp}</p>
-        </div>
+    <div className="px-2">
+      <div className="w-full p-6 text-center justify-center border border-[#0b426e] bg-[#072c4b]/30 hover:border-[#fd0]/60 transition duration-300 rounded-xl flex flex-col min-h-[190px]">
+        <span className="font-firamono text-[11px] uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#fd0]/10 border border-[#fd0]/30 text-[#fd0] mx-auto mb-3">
+          {badge}
+        </span>
+        <h3 className="font-daysone md:text-lg text-xl text-white">{title}</h3>
+        <p className="font-firamono text-xs text-[#81c3d7] mt-2">{stack}</p>
+        <p className="font-light text-xs text-gray-300 opacity-90 mt-2">
+          {summary}
+        </p>
       </div>
-    </>
+    </div>
   );
 };
 

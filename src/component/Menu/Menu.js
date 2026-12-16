@@ -1,90 +1,52 @@
-import React from 'react'
+import React from "react";
 
-const Menu = ({mobile}) => {
+const navItems = [
+  { label: "ABOUT", href: "#info" },
+  { label: "EXPERIENCE", href: "#experience" },
+  { label: "SKILLS", href: "#skills" },
+  { label: "PROJECTS", href: "#projects" },
+  { label: "EDUCATION", href: "#education" },
+  { label: "CONTACT", href: "#contact" },
+];
 
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      document
-        .querySelector(this.getAttribute("href"))
-        .scrollIntoView({ behavior: "smooth" });
-    });
-  });
+const Menu = ({ mobile, onClose }) => {
+  const handleScrollTo = (e, href) => {
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+    if (onClose) {
+      onClose();
+    }
+  };
 
-    return (
-      <>
-  {
-    mobile ? 
-    
-        <ul
-        data-aos="fade-down"
-        data-aos-duration="380"
-        data-aos-offset="100"
-        className={ "list-none space-y-2 flex flex-col items-end"}
-      >
-        <a
-          href="#info"
-          className="  hover:text-[#fd0] sm:text-xs md:text-sm opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
-        >
-          ABOUT
-        </a>
-        <a
-          href="#skills"
-          className="  hover:text-[#fd0] sm:text-xs md:text-sm opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
-        >
-          SKILLS
-        </a>
-        <a
-          href="#projects"
-          className="  hover:text-[#fd0] sm:text-xs md:text-sm opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
-        >
-          PROJECTS
-        </a>
-        <a
-          href="#contact"
-          className="  hover:text-[#fd0] sm:text-xs md:text-sm opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit duration-300  cursor-pointer"
-        >
-          CONTACT
-        </a>
-      </ul>
-    
-    :
-
+  return (
     <ul
-    data-aos="slide-left"
-    data-aos-duration="500"
-    data-aos-offset="100"
-    className={ "list-none space-y-2 flex flex-col"}
-  >
-    <a
-      href="#info"
-      className="  hover:text-[#fd0] opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
+      id={mobile ? "mobile-nav-menu" : undefined}
+      className={
+        mobile
+          ? "mt-2 min-w-[195px] list-none flex flex-col bg-[#011627]/95 backdrop-blur-md p-2 rounded-xl border border-[#0b426e] shadow-2xl"
+          : "list-none space-y-2 flex flex-col bg-[#011627]/80 backdrop-blur-sm px-4 py-3 rounded-xl border border-[#0b426e]/50"
+      }
     >
-      ABOUT
-    </a>
-    <a
-      href="#skills"
-      className="  hover:text-[#fd0] opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
-    >
-      SKILLS
-    </a>
-    <a
-      href="#projects"
-      className="  hover:text-[#fd0] opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit  duration-300 cursor-pointer"
-    >
-      PROJECTS
-    </a>
-    <a
-      href="#contact"
-      className="  hover:text-[#fd0] opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit duration-300  cursor-pointer"
-    >
-      CONTACT
-    </a>
-  </ul>
-  }
-      </>
-     );
-}
- 
-export default Menu;
+      {navItems.map(({ label, href }) => (
+        <li key={href} className={mobile ? "w-full" : undefined}>
+          <a
+            href={href}
+            onClick={(e) => handleScrollTo(e, href)}
+            className={
+              mobile
+                ? "block w-full text-right py-2.5 px-3 rounded-lg text-sm text-gray-200 hover:text-[#fd0] hover:bg-[#072c4b]/70 transition-colors cursor-pointer"
+                : "hover:text-[#fd0] opacity-80 hover:opacity-100 hover:scale-[1.15] transform transition w-fit duration-300 cursor-pointer inline-block"
+            }
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
+export default Menu;

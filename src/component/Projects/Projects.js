@@ -1,95 +1,127 @@
-import React, { useState, useContext } from "react";
-import {WindowContext} from "../../context/WindowContext";
+import React, { useContext } from "react";
+import { WindowContext } from "../../context/WindowContext";
 
+import geodeOsu from "../../images/projects/geode-osu.jpg";
+import picxVia from "../../images/projects/picx-via.jpg";
+import picxLogo from "../../images/projects/picx-logo.png";
+import saxParx from "../../images/projects/sax-parx.jpg";
+import saxLogo from "../../images/projects/sax-logo.png";
+import parxLogo from "../../images/projects/parx-logo.png";
+import onebricBanner from "../../images/projects/onebric-banner.png";
 import OBlogo from "../../images/projects/OBlogo.svg";
-import TTlogo from "../../images/projects/TTLogo.svg";
-import ferreterialogo from "../../images/projects/ferreteria.png";
-
-import compu from "../../images/Compu.png";
 
 import MainContainer from "../Container/MainContainer";
 import TitleMove from "../TitleMove/TitleMove";
 import ProjectCards from "./ProjectCards/ProjectCards";
-import FerreteriaPics from "./Ferreteria/FerreteriaPics";
+
+const PROJECTS = [
+  {
+    name: "GeoDE — GNSS Geodetic Engine",
+    type: "Ohio State University · Geospatial Web & Data Visualization",
+    banner: geodeOsu,
+    bannerFit: "contain-light",
+    info: "Open-source GNSS processing and geodetic visualization platform developed with The Ohio State University (Geodesy / Parallel.GAMIT). Built the OpenLayers mapping layer and web workflows to explore high-precision station networks and NSRS alignment.",
+    tech: ["OpenLayers", "React", "Django", "PostgreSQL", "GNSS / GAMIT"],
+    links: [
+      {
+        label: "GPS World Article",
+        url: "https://www.gpsworld.com/aligning-non-noaa-cors-to-the-new-nsrs/",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/demiangomez/geode",
+      },
+    ],
+  },
+  {
+    name: "PICx — Linux Highway Toll System",
+    type: "DynaGroup · Linux Lane Software & Digital Payments",
+    banner: picxVia,
+    logos: [picxLogo],
+    info: "Configurable toll-lane control and billing software running under Linux on field hardware (DAC barriers, PLC controllers, and automated lanes). Contributed across legacy Python 2.5 / PyQt desktop interfaces, Linux Window Manager operation, and MercadoPago & EKTEC digital payment integrations.",
+    tech: [
+      "Python 2.5",
+      "PyQt",
+      "Linux / WM",
+      "React",
+      "MercadoPago",
+      "EKTEC",
+    ],
+    links: [
+      {
+        label: "PICx Details",
+        url: "http://www.dynagroup.com.ar/peaje.php",
+      },
+    ],
+  },
+  {
+    name: "SAx & PARx — Access & Smart Parking",
+    type: "DynaGroup · Real-Time Web Suites & Automated Billing",
+    banner: saxParx,
+    logos: [saxLogo, parxLogo],
+    info: "Modular web administration and resident portals for vehicle/pedestrian access control (SAx) and automated parking management (PARx) — featuring real-time event/photo auditing, antipassback rules, license-plate OCR, QR/RFID kiosks, and containerized CI/CD delivery.",
+    tech: ["React", "TypeScript", "Node.js", "Docker", "Nginx", "GitLab CI/CD"],
+    links: [
+      {
+        label: "SAx",
+        url: "http://www.dynagroup.com.ar/sax.php",
+      },
+      {
+        label: "PARx",
+        url: "http://www.dynagroup.com.ar/parx.php",
+      },
+    ],
+  },
+  {
+    name: "OneBric — Investment Platform",
+    type: "Fintech & PropTech · Full Stack Web App",
+    banner: onebricBanner,
+    logos: [OBlogo],
+    info: "Full-stack real-estate investment platform allowing users to track fractional assets, review returns via interactive ChartJS analytics, and manage portfolios backed by Express, MongoDB, and AWS cloud services.",
+    tech: ["React", "Tailwind CSS", "Express", "MongoDB", "AWS", "ChartJS"],
+    links: [
+      {
+        label: "Visit App",
+        url: "https://app.onebric.com",
+      },
+    ],
+  },
+];
 
 const Projects = () => {
-  const [modal, setModal] = useState(null);
-
-  const {windowSize} = useContext(WindowContext)
-
-  const projects = {
-    name: ["OneBric", "TowerTravel", "Neoris - Industrial hardware store"],
-    img: [OBlogo, TTlogo, ferreterialogo],
-    type: [
-      "Main project",
-      "Contributed to the project",
-      "Final course project",
-    ],
-    info: [
-      "OneBric is an investment company, I developed it entirely with React for the frontend, and contributions on the backend with MongoDb and NodeJs ",
-      "Tower Travel is a tourist company from which i contributed in the frontend development",
-      "Neoris industries final project of synchronous course fullstack, with the particularity of using Laravel and Angular developing both the design and the database with MySQL",
-    ],
-    info_short: [
-      "Developed with React, ChartJS, NodeJS and MongoDB",
-      "Developed with React",
-      "Developed with Angular, Laravel and MySQL"
-    ],
-    url: [
-      "https://app.onebric.com",
-      "https://www.towertravel.com.ar/es/inicio",
-      undefined,
-    ],
-  };
+  const { windowSize } = useContext(WindowContext);
 
   return (
     <MainContainer height={"700px"} width={"100%"} id={"projects"}>
-      { windowSize.width < 940 ? 
-      null
-      : 
-      <TitleMove title={"PROJECTS"} containerHeight={650} />
+      {windowSize.width < 940 ? (
+        <h2 className="font-rubikmono text-2xl text-[#fd0] tracking-wider mb-6">
+          PROJECTS
+        </h2>
+      ) : (
+        <TitleMove title={"PROJECTS"} />
+      )}
 
-      }
-      
-      {modal && <FerreteriaPics setModal={setModal} />}
       <div
         data-aos="fade-up"
         data-aos-duration="500"
         data-aos-offset="100"
-        className="flex flex-wrap space-x-2 my-auto items-center justify-center w-12/12 "
+        className="relative w-[82%] extra:w-[92%] pr-44 extra:pr-0 mx-auto z-10 mt-10"
       >
-        <div class="w-full h-full absolute inset-x-1/2 top-0 bottom-0">
-          <img
-            alt="fondo"
-            src={compu}
-            className="w-[450px] blur object-cover opacity-40 select-none pointer-events-none"
-          />
-        </div>
-        {projects.name.map((n, index) => {
-          if(windowSize.width < 940){
-            return (
-              <ProjectCards
-                name={n}
-                img={projects.img[index]}
-                info_short={projects.info_short[index]}
-                type={projects.type[index]}
-                url={projects.url[index]}
-                setModal={setModal}
-              />
-            );
-          }  
-          else 
-          return (
+        <div className="grid grid-cols-2 md:grid-cols-1 gap-7 relative z-10">
+          {PROJECTS.map((project) => (
             <ProjectCards
-              name={n}
-              img={projects.img[index]}
-              info={projects.info[index]}
-              type={projects.type[index]}
-              url={projects.url[index]}
-              setModal={setModal}
+              key={project.name}
+              name={project.name}
+              type={project.type}
+              banner={project.banner}
+              bannerFit={project.bannerFit}
+              logos={project.logos}
+              info={project.info}
+              tech={project.tech}
+              links={project.links}
             />
-          );
-        })}
+          ))}
+        </div>
       </div>
     </MainContainer>
   );
